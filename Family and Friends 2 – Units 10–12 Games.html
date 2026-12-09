@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Family and Friends 2 – Units 10–12 Games</title>
+<style>
+:root{--bg:#eaf6ff;--card:#fff;--ink:#23304a;--pri:#1e88e5;--ok:#2a9d5c;--bad:#d64545;--mut:#d3e3f2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17202e;--card:#243247;--ink:#f1f5fb;--mut:#364862;color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS",system-ui,sans-serif;line-height:1.4}
+#app{max-width:720px;margin:0 auto;padding:16px}
+h1,h2{margin:.3em 0}h1{text-align:center}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--mut);border-radius:14px;padding:12px;cursor:pointer;text-align:left}
+button:hover{border-color:var(--pri)}button:disabled{opacity:1;cursor:default}
+.pri{background:var(--pri);color:#fff;border-color:var(--pri);text-align:center}
+.ok{background:var(--ok)!important;color:#fff!important;border-color:var(--ok)!important}
+.bad{background:var(--bad)!important;color:#fff!important;border-color:var(--bad)!important}
+.sel{border-color:var(--pri);background:var(--mut)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cols div{display:grid;gap:8px;align-content:start}
+.q{font-size:1.2em;font-weight:700;background:var(--card);padding:14px;border-radius:14px}
+.st{font-size:1.4em;letter-spacing:2px}.x{font-size:.75em;color:var(--pri);font-weight:700}
+input{font:inherit;width:100%;padding:12px;border-radius:12px;border:2px solid var(--mut);background:var(--card);color:var(--ink)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px}th,td{padding:8px;border-bottom:1px solid var(--mut);text-align:center}td:first-child,th:first-child{text-align:left}
+</style></head><body><div id="app"></div>
+<script>
+const D=[
+{t:'10 Weather',w:['raining|water falls from the clouds','windy|the wind is blowing','hot|like the sun, not cold','cold|like ice and snow','snowing|white snow falls down','sunny|the sun is in the sky','umbrella*|you open it when it rains','raincoat*|you wear it in the rain','cloudy*|there are many clouds','kite*|you fly it on a windy day'],
+s:'It is Saturday. It is sunny and hot. Ben and his sister Lucy want to go to the park. They put on their sun hats and sunglasses. At the park, they fly a kite. Then it is windy, and Ben’s hat flies away! Now it is raining. Lucy opens her umbrella. They run home. Mom says, “Don’t be sad. Let’s have hot chocolate!”',
+q:['What is the weather like in the morning?|Sunny and hot|Cold and snowing|Rainy and windy|Cloudy and cold','What do Ben and Lucy fly?|A kite|A plane|A hat|A bird','What flies away?|Ben’s hat|Lucy’s umbrella|The kite|Mom’s coat','What does Lucy open?|Her umbrella|Her coat|Her bag|The door']},
+{t:'11 Clothes',w:['skirt|a girl wears it below her waist','scarf|you wear it around your neck','gloves|you wear them on your hands','jeans|long blue pants','boots|shoes for rain and snow','shirt|you wear it on your top half','socks*|you wear them inside your shoes','sweater*|a warm top','shorts*|short pants for hot days','coat*|a warm jacket for cold days'],
+s:'Today is Tom’s birthday. Tom is wearing blue jeans and a green shirt. His sister Anna is wearing a pink skirt and white boots. It is cold, so she has a red scarf and yellow gloves. They are at the train station. It is four o’clock. The train is here! Their grandma is on the train. She is wearing a big brown coat.',
+q:['What is Tom wearing?|Jeans and a green shirt|A skirt and boots|Shorts and socks|A coat and a scarf','What is Anna wearing on her hands?|Yellow gloves|A red scarf|White boots|Blue socks','What time is it?|Four o’clock|Three o’clock|Two thirty|Five fifteen','Who is on the train?|Their grandma|Their aunt|Their dad|Their teacher']},
+{t:'12 Celebrations',w:['wedding|a party when two people marry','guests|people who come to a party','cake|a sweet food for parties','bride|the woman at a wedding','band|people who play music together','invitation|a card that asks you to a party','groom*|the man at a wedding','balloon*|a round party thing full of air','photo*|a picture from a camera','present*|a gift in a box'],
+s:'Today is Aunt Lola’s wedding. The bride is wearing a white dress. The guests are talking and laughing. The band is playing music. Dad is dancing with Mom. The children are eating the big wedding cake. Grandpa is taking photos. And the baby? She is sleeping! Everybody is happy.',
+q:['What is the bride wearing?|A white dress|A blue skirt|Red boots|A green shirt','What is the band doing?|Playing music|Eating cake|Sleeping|Taking photos','What are the children eating?|The wedding cake|Pizza|Apples|Sandwiches','Who is sleeping?|The baby|Grandpa|Dad|The bride']}];
+D.push({t:'★ Final Test',w:D.flatMap(d=>d.w)});
+const T=['What’s the weather like? It’s … Put on / Don’t put on …','What are you wearing? I’m / He’s / She’s wearing … Time: o’clock, fifteen, thirty.','What are you / is he / are they doing? I’m dancing. He’s eating. They’re talking.','Mixed review: weather, clothes and what people are doing.'];
+const G=[['___ the weather like today?|What’s|What|Where’s|Who’s','It’s cold. ___ on your coat.|Put|Don’t put|Putting|Puts','It’s hot today. ___ put on your coat.|Don’t|Do|Puts|Is','It’s ___. Open your umbrella.|raining|sunny|hot|cold','It’s ___. Let’s make a snowman!|snowing|sunny|hot|windy','Open the window. It’s ___.|hot|snowing|raining|cold'],
+['What ___ you wearing?|are|is|do|am','He’s ___ a yellow shirt.|wearing|wear|wears|wore','I’m ___ a blue skirt.|wearing|wears|wear|is wearing','What’s she wearing? ___ wearing red pants.|She’s|He’s|I’m|They’re','What time is it? It’s two ___.|o’clock|clock|hour|time','It’s 4:15. It’s four ___.|fifteen|five|fifty|o’clock'],
+['What are you doing? I’m ___ with Dad.|dancing|dance|dances|danced','What’s he doing? He’s ___ the cake.|eating|eat|eats|ate','What are they doing? They’re ___.|talking|talk|talks|talked','What ___ she doing?|is|are|do|am','We’re ___ our wedding.|watching|watch|watches|watched','The band is ___ music.|playing|play|plays|played']];
+G.push(G.flat());
+const app=document.getElementById('app'),sh=a=>[...a].sort(()=>Math.random()-.5);
+const P=s=>{const[a,b]=s.split('|');return{n:a.replace('*',''),c:b,x:a.endsWith('*')}};
+let S=D.map(()=>({})),B=D.map(()=>({})),NM='';
+try{const j=JSON.parse(localStorage.getItem('ff2')||'null');if(j&&j.S.length==D.length){S=j.S;B=j.B;NM=j.N||''}}catch(e){}
+const sv=()=>{try{localStorage.setItem('ff2',JSON.stringify({S,B,N:NM}))}catch(e){}};
+function say(t,r){speechSynthesis.cancel();t.match(/[^.!?]+[.!?]*/g).forEach(p=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang='en-US';u.rate=r||.8;speechSynthesis.speak(u)})}
+const R=h=>{speechSynthesis.cancel();app.innerHTML=h};
+const sum=i=>Object.values(S[i]).reduce((a,b)=>a+b,0);
+function home(){R(`<h1>👨‍👩‍👧 Family and Friends 2</h1><p style="text-align:center">Units 10–12: choose a unit. Each unit is its own game!</p><div class="g">${D.map((d,i)=>`<button onclick="lesson(${i})"><b>${d.t}</b><br><span class="st">${'★'.repeat(sum(i))||'–'}</span></button>`).join('')}</div><div class="g"><input placeholder="Player name" value="${NM}" onchange="NM=this.value;sv()"><button class="pri" onclick="board()">📊 My scores</button></div>`)}
+function lesson(i){const M=[['Words','words'],['Match','match'],['Quiz','quiz'],['Spelling','spell'],['Grammar','grammar'],['Listening','listen']];
+R(`<div class="top"><h2>${D[i].t}</h2><button onclick="home()">⬅ Units</button></div><div class="g">${M.map(m=>`<button class="${S[i][m[1][0]]?'sel':''}" onclick="${m[1]}(${i})"><b>${m[0]}</b><br><span class="st">${'★'.repeat(S[i][m[1][0]]||0)}</span></button>`).join('')}</div>`)}
+const back=i=>`<button onclick="lesson(${i})">⬅ Menu</button>`;
+function words(i){const w=D[i].w.map(P);qz(i,'words','Vocabulary Test',sh(w).slice(0,10).map(x=>{const o=sh([x,...sh(w.filter(y=>y!==x)).slice(0,3)]);return{h:`<div class="g"><button class="pri" onclick="say('${x.n}',.8)">🔊 Hear the word</button></div>`,p:'What does “'+x.n+'” mean?'+(x.x?' <span class="x">★ extra</span>':''),o:o.map(y=>y.c),a:o.indexOf(x)}}),'')}
+function fin(i,k,sc,tot){const p=sc/tot,s=p>=.9?3:p>=.6?2:1;S[i][k[0]]=Math.max(S[i][k[0]]||0,s);const o=B[i][k[0]];if(!o||sc/tot>o.sc/o.tot)B[i][k[0]]={sc,tot};sv();
+R(`<h2>${sc} / ${tot} · ${sc*10} pts</h2><p class="st">${'★'.repeat(s)}</p><div class="g"><button class="pri" onclick="${k}(${i})">Play again</button><button onclick="lesson(${i})">Menu</button></div>`)}
+function qz(i,k,title,items,head){let n=0,sc=0;const go=()=>{if(n>=items.length)return fin(i,k,sc,items.length);const q=items[n];
+R(`<div class="top"><h2>${title} ${n+1}/${items.length}</h2>${back(i)}</div>${q.h||head||''}<p class="q">${q.p}</p><div class="g">${q.o.map((o,j)=>`<button class="b" data-j="${j}">${o}</button>`).join('')}</div>`);
+app.querySelectorAll('.b').forEach(b=>b.onclick=()=>{app.querySelectorAll('.b').forEach(x=>x.disabled=true);const ok=+b.dataset.j===q.a;if(ok)sc++;b.classList.add(ok?'ok':'bad');if(!ok)app.querySelector(`[data-j="${q.a}"]`).classList.add('ok');setTimeout(()=>{n++;go()},ok?700:1400)})};go()}
+function match(i){const w=sh(D[i].w.map(P)).slice(0,6);let a=null,d=0,e=0;
+R(`<div class="top"><h2>Match</h2>${back(i)}</div><p>Tap a word, then its meaning.</p><div class="cols"><div>${sh(w.map((x,j)=>j)).map(j=>`<button class="l" data-j="${j}">${w[j].n}</button>`).join('')}</div><div>${sh(w.map((x,j)=>j)).map(j=>`<button class="r" data-j="${j}">${w[j].c}</button>`).join('')}</div></div>`);
+app.querySelectorAll('.l').forEach(b=>b.onclick=()=>{app.querySelectorAll('.l').forEach(x=>x.classList.remove('sel'));a=b.dataset.j;b.classList.add('sel');say(w[a].n,.8)});
+app.querySelectorAll('.r').forEach(b=>b.onclick=()=>{if(a===null)return;const l=app.querySelector(`.l[data-j="${a}"]`);if(b.dataset.j===a){l.classList.add('ok');b.classList.add('ok');l.disabled=b.disabled=true;a=null;if(++d==6)setTimeout(()=>fin(i,'match',Math.max(0,6-e),6),700)}else{e++;b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),500)}})}
+function quiz(i){const w=D[i].w.map(P);qz(i,'quiz','Quiz',sh(w).slice(0,10).map(x=>{const o=sh([x,...sh(w.filter(y=>y!==x)).slice(0,3)]);return{p:'Which one means: “'+x.c+'”?',o:o.map(y=>y.n),a:o.indexOf(x)}}),'')}
+function spell(i){const w=sh(D[i].w.map(P)).slice(0,6);let n=0,sc=0;const go=()=>{if(n>=6)return fin(i,'spell',sc,6);const x=w[n];
+R(`<div class="top"><h2>Spelling ${n+1}/6</h2>${back(i)}</div><p class="q">Listen and type the word.</p><div class="g"><button class="pri" onclick="say('${x.n}',.7)">🔊 Hear it</button></div><p>Hint: ${x.c}</p><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="g"><button class="pri" id="ck">Check</button></div><p id="fb"></p>`);
+say(x.n,.7);const f=s=>s.toLowerCase().replace(/[^a-z]/g,'');
+document.getElementById('ck').onclick=()=>{const ok=f(document.getElementById('in').value)==f(x.n);if(ok)sc++;document.getElementById('fb').innerHTML=ok?'✅ Great!':'❌ Answer: <b>'+x.n+'</b>';document.getElementById('ck').disabled=true;setTimeout(()=>{n++;go()},ok?800:1800)}};go()}
+function grammar(i){qz(i,'grammar','Grammar',sh(G[i]).slice(0,10).map(s=>{const[p,c,...r]=s.split('|'),o=sh([c,...r]);return{p,o,a:o.indexOf(c)}}),'<p>💡 '+T[i]+'</p>')}
+function listen(i){const j=i==3?Math.floor(Math.random()*3):i;R(`<div class="top"><h2>Listening</h2>${back(i)}</div><p class="q">🎧 Listen to the story (about 1 minute). There is no text! Then answer 4 questions.</p><div class="g"><button class="pri" onclick="say(D[${j}].s)">▶ Play story</button><button onclick="listenQ(${i},${j})">I’m ready: questions ➜</button></div>`)}
+function listenQ(i,j){qz(i,'listen','Question',D[j].q.map(s=>{const[p,c,...r]=s.split('|'),o=sh([c,...r]);return{p,o,a:o.indexOf(c)}}),`<div class="g"><button class="pri" onclick="say(D[${j}].s)">🔁 Listen again</button></div>`)}
+function board(){const N=['w','m','q','s','g','l'],H=['Words','Match','Quiz','Spell','Grammar','Listen'];let tot=0;
+const rows=D.map((d,i)=>{let p=0;const c=N.map(k=>{const b=B[i][k];if(b)p+=b.sc*10;return `<td>${b?b.sc+'/'+b.tot:'–'}</td>`}).join('');tot+=p;return `<tr><td>${d.t}</td>${c}<td><b>${p}</b></td></tr>`}).join('');
+R(`<div class="top"><h2>📊 ${NM||'My'} scores</h2><button onclick="home()">⬅ Units</button></div><div style="overflow-x:auto"><table><tr><th>Unit</th>${H.map(h=>`<th>${h}</th>`).join('')}<th>Pts</th></tr>${rows}</table></div><p class="q">Total: ${tot} points</p><div class="g"><button onclick="rst(this)">Reset scores</button></div>`)}
+function rst(b){if(b.dataset.s){S=D.map(()=>({}));B=D.map(()=>({}));sv();board()}else{b.dataset.s=1;b.textContent='Tap again to confirm'}}
+home();
+</script></body></html>
